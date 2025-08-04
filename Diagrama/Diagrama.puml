@@ -1,0 +1,43 @@
+@startuml
+class Aluno {
+    -String nome
+    +Aluno(String nome)
+    +String getNome()
+}
+
+class ExamePratico {
+    -Set<String> alunosReprovados
+    +void adicionarReprovado(Aluno aluno)
+    +boolean estaAprovado(Aluno aluno)
+}
+
+class ExamePsicologico {
+    -Set<String> alunosReprovados
+    +void adicionarReprovado(Aluno aluno)
+    +boolean estaAprovado(Aluno aluno)
+}
+
+class ExameTeorico {
+    -Set<String> alunosReprovados
+    +void adicionarReprovado(Aluno aluno)
+    +boolean estaAprovado(Aluno aluno)
+}
+
+class CarteiraHabilitacaoFacade {
+    -ExamePratico examePratico
+    -ExamePsicologico examePsicologico
+    -ExameTeorico exameTeorico
+    +CarteiraHabilitacaoFacade()
+    +CarteiraHabilitacaoFacade(ExamePratico examePratico, ExamePsicologico examePsicologico, ExameTeorico exameTeorico)
+    +boolean podeReceberCarteira(Aluno aluno)
+}
+
+CarteiraHabilitacaoFacade ..> ExamePratico
+CarteiraHabilitacaoFacade ..> ExamePsicologico
+CarteiraHabilitacaoFacade ..> ExameTeorico
+
+ExamePratico ..> Aluno
+ExamePsicologico ..> Aluno
+ExameTeorico ..> Aluno
+CarteiraHabilitacaoFacade ..> Aluno
+@enduml
